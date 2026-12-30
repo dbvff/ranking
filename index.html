@@ -455,9 +455,12 @@ const connectModals = () => {
 
   // Functions to open and close a modal
   function openModal($el, athlete_key) {
-    $el.classList.add('is-active');
-    // load athlete data
+    // load athlete data; skip if details are not loaded (yet)
     var dat = lookupAthleteDetail(athlete_key);
+    if (!dat) {
+        return;
+    }
+    $el.classList.add('is-active');
     // set name
     var elem1 = document.getElementById("athlete-name");
     elem1.replaceChildren();
