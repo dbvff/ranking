@@ -294,7 +294,7 @@ data = data + [
 
 # Kanda Showdown
 # https://scoring.fit/KANDA-SHOWDOWN-2026-FINALE
-meta = {"comp": "Kanda Showdown '26", "D": 20 + 60, "C": 5}
+meta = {"comp": "Kanda Showdown '26", "D": 20 + 0, "C": 5}
 data = data + [
     {"name": "Jan Arnd Finkenberg", "gender": "m", "place": 1, **meta},
 ]

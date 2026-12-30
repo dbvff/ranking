@@ -122,5 +122,37 @@
             "Strength in Depth (not held in 2026 so far)",
             "Deutsche Meisterschaft 2026"
         ]
+    },
+    "2026-12-31": {
+        "en": [
+            "Moritz Fiebig keeps the lead in the men's ranking after placing 10th at the CrossFit Games 2026.",
+            "Jan Arnd Finkenberg moves up to 2nd with his win at the German Throwdown 2026; he also won the Kanda Showdown 2026.",
+            "At the German Throwdown 2026, Julia Jakobsen was runner-up, Lena Trick placed 8th and Vroni Wirth 9th; in the men's division Karl Feldmer placed 5th, Leon Wagenknecht 6th and Benjamin Huxol 7th.",
+            "Eric Zuchold placed 7th at the iF3 Worlds 2026; Julia Jakobsen placed 9th and Vroni Wirth 11th.",
+            "Julius Kieser placed 24th and Anja Keller 29th at the World Fitness Project Finals 2026. At the World Fitness Tour Event 2 in Grand Park, Julius Kieser placed 24th, Karl Feldmer 28th and Anja Keller 34th.",
+            "Julius Kieser won the Czechia Throwdown 2026; Karl Feldmer placed 4th and Anna Bittner 5th.",
+            "Leon Wagenknecht placed 4th and Lena Trick 8th at the Marbella Championship 2026.",
+            "Sarah Kay won the Liege Throwdown 2026; Tobias Becker was runner-up and Alexander Mittweg placed 3rd.",
+            "Charis Zach won the Alsace Throwdown 2026.",
+            "Tobias Becker placed 4th at the Lowlands Throwdown 2026, and Vivienne Meissner placed 4th at the Austrian Throwdown 2026.",
+            "Lenn Postel's 35th place at the World Fitness Tour Event 1 in London has been added.",
+            "All points from 2025 competitions have been dropped from the ranking."
+        ],
+        "updated": [
+            "CrossFit Games 2026",
+            "Alsace Throwdown 2026",
+            "Liege Throwdown 2026",
+            "World Fitness Tour 2 Grand Park 2026",
+            "Lowlands Throwdown 2026",
+            "German Throwdown 2026",
+            "Marbella Championship 2026",
+            "Swiss Throwdown 2026 (no participants)",
+            "Czechia Throwdown 2026",
+            "Rogue Invitational 2026 (no participants in the top-15)",
+            "Austrian Throwdown 2026",
+            "Kanda Showdown 2026",
+            "iF3 Worlds 2026",
+            "World Fitness Project Finals 2026"
+        ]
     }
 }
