@@ -64,21 +64,27 @@
           <h1 class="title" id="title"></h1>
           <!-- <p class="subtitle"></p> -->
           
-          <div class="dropdown" onClick="toogleDropdown()" id="date-dropdown">
-            <div class="dropdown-trigger">
-              <button class="button" aria-haspopup="true" aria-controls="dropdown-menu">
-                <span id="date-dropdown-selected">Date</span>
-                <span class="icon is-small" aria-hidden="true">&#9662;</span>
-              </button>
-            </div>
-            <div class="dropdown-menu" id="date-dropdown-menu" role="menu">
-              <div class="dropdown-content" id="date-dropdown-content">
-                <span class="dropdown-item">Loading...</span>
+          <div class="field is-grouped">
+            <div class="control">
+              <div class="dropdown" id="date-dropdown">
+                <div class="dropdown-trigger">
+                  <button type="button" class="button" id="date-dropdown-button"
+                      aria-haspopup="true" aria-controls="date-dropdown-menu" aria-expanded="false">
+                    <span id="date-dropdown-selected">Date</span>
+                    <span class="icon is-small" aria-hidden="true">&#9662;</span>
+                  </button>
+                </div>
+                <div class="dropdown-menu" id="date-dropdown-menu" role="menu">
+                  <div class="dropdown-content" id="date-dropdown-content">
+                    <span class="dropdown-item">Loading...</span>
+                  </div>
+                </div>
               </div>
             </div>
+            <div class="control">
+              <button type="button" class="button" onClick="toogleGender();" id="button-toogle-gender"></button>
+            </div>
           </div>
-
-          <div class="button" onClick="toogleGender();" id="button-toogle-gender"></div>
           
           <div class="table-container">
             <table class="table is-fullwidth is-hoverable has-text-centered" id="ranking-table"></table>
@@ -182,18 +188,32 @@ const createDropdown = (changeDates) => {
     var div = document.getElementById("date-dropdown-content");
     div.replaceChildren();
     changeDates.forEach( (dt) => {
-        item = document.createElement('span');
+        var item = document.createElement('button');
+        item.type = "button";
         item.appendChild(document.createTextNode(dt));
         item.classList.add("dropdown-item");
-        // item.onclick = setDate(dt);
-        item.addEventListener('click', function(){ setDate(dt);}, false);
+        item.dataset.date = dt;
+        item.addEventListener('click', function(){
+            setDate(dt);
+            closeDropdown();
+            document.getElementById("date-dropdown-button").focus();
+        }, false);
         div.appendChild(item);
+    });
+    markSelectedDate();
+}
+
+// highlight the selected date in the dropdown
+const markSelectedDate = () => {
+    document.querySelectorAll("#date-dropdown-content .dropdown-item").forEach((item) => {
+        item.classList.toggle("is-active", item.dataset.date === selectedDate);
     });
 }
 const setDate = (dt) => {
     selectedDate = dt;
     reloadData(); // reload the ranking table
     loadAthleteDetails(dt); // load athlete details for the modal (once per date)
+    markSelectedDate();
     reloadTexts(dt);
     reloadComps(dt);
     var last = document.getElementById("last-date"); last.replaceChildren(); last.innerHTML = dt;
@@ -225,17 +245,26 @@ const reloadComps = (dt) => {
 }
 
 
-var stateDropdown = false;
-const toogleDropdown = () => {
-    var div = document.getElementById("date-dropdown");
-    if(stateDropdown){
-        div.classList.remove("is-active");
-        stateDropdown = false;
-    }else{
-        div.classList.add("is-active");
-        stateDropdown = true;
-    }
+// date dropdown: open/close via the trigger button, close on outside click or Escape
+const setDropdownOpen = (open) => {
+    document.getElementById("date-dropdown").classList.toggle("is-active", open);
+    document.getElementById("date-dropdown-button").setAttribute("aria-expanded", String(open));
 }
+const closeDropdown = () => setDropdownOpen(false);
+
+document.getElementById("date-dropdown-button").addEventListener('click', () => {
+    setDropdownOpen(!document.getElementById("date-dropdown").classList.contains("is-active"));
+});
+document.addEventListener('click', (event) => {
+    if (!event.target.closest("#date-dropdown")) {
+        closeDropdown();
+    }
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === "Escape") {
+        closeDropdown();
+    }
+});
 </script>
 
 
@@ -246,13 +275,13 @@ const toogleWomen = () => {
     selectedGender = "f"; 
     reloadData();
     var elem = document.getElementById("title"); elem.innerHTML = "Women";
-    var btn = document.getElementById("button-toogle-gender"); btn.innerHTML = "Men";
+    var btn = document.getElementById("button-toogle-gender"); btn.textContent = "Men";
 }
 const toogleMen = () => {
     selectedGender = "m"; 
     reloadData();
     var elem = document.getElementById("title"); elem.innerHTML = "Men";
-    var btn = document.getElementById("button-toogle-gender"); btn.innerHTML = "Women";
+    var btn = document.getElementById("button-toogle-gender"); btn.textContent = "Women";
 }
 const toogleGender = () => {
     if (selectedGender == "f"){
