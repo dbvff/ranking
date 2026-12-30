@@ -68,33 +68,28 @@
             <div class="dropdown-trigger">
               <button class="button" aria-haspopup="true" aria-controls="dropdown-menu">
                 <span id="date-dropdown-selected">Date</span>
-                <span class="icon is-small">
-                  <i class="fas fa-angle-down" aria-hidden="true"></i>
-                </span>
+                <span class="icon is-small" aria-hidden="true">&#9662;</span>
               </button>
             </div>
             <div class="dropdown-menu" id="date-dropdown-menu" role="menu">
               <div class="dropdown-content" id="date-dropdown-content">
-                <a href="#" class="dropdown-item"> Dropdown item </a>
-                <a class="dropdown-item"> Other dropdown item </a>
-                <a href="#" class="dropdown-item is-active"> Active dropdown item </a>
-                <a href="#" class="dropdown-item"> Other dropdown item </a>
-                <hr class="dropdown-divider" />
-                <a href="#" class="dropdown-item"> With a divider </a>
+                <span class="dropdown-item">Loading...</span>
               </div>
             </div>
           </div>
 
           <div class="button" onClick="toogleGender();" id="button-toogle-gender"></div>
           
-          <table id="ranking-table"></table>
+          <div class="table-container">
+            <table class="table is-fullwidth is-hoverable has-text-centered" id="ranking-table"></table>
+          </div>
 
           
           <h2 class="subtitle">Changes <span id="last-date"></span></h2>
-          <div class="block info" id="change-notes"></div>
+          <div class="content" id="change-notes"></div>
 
           <h2 class="subtitle">Last competitions</h2>
-          <p class="block info" id="change-comps"></p>
+          <div class="content" id="change-comps"></div>
 
         </div>
     </section>
@@ -108,11 +103,17 @@
                 <button class="delete" aria-label="close"></button>
             </header>
             <section class="modal-card-body" id="athlete-data">
-                <p class="block" id="athlete-notice"></p>
-                <h2 class="subtitle" id="athlete-comp-title-n3"></h2>
-                <table id="athlete-comp-table-n3">Top-3 results</table>
-                <h2 class="subtitle" id="athlete-comp-title-other"></h2>
-                <table id="athlete-comp-table-other">Other results</table>
+                <p class="is-hidden" id="athlete-notice"></p>
+                <div id="athlete-comps">
+                    <h2 class="subtitle" id="athlete-comp-title-n3">Top-3 results</h2>
+                    <div class="table-container">
+                        <table class="table is-fullwidth has-text-centered" id="athlete-comp-table-n3"></table>
+                    </div>
+                    <h2 class="subtitle" id="athlete-comp-title-other">Other results</h2>
+                    <div class="table-container">
+                        <table class="table is-fullwidth has-text-centered" id="athlete-comp-table-other"></table>
+                    </div>
+                </div>
             </section>
             <footer class="modal-card-foot">
                 <div class="buttons">
@@ -203,11 +204,9 @@ const reloadTexts = (dt) => {
     var elem = document.getElementById("change-notes");
     elem.replaceChildren();
     var ul = document.createElement("ul");
-    ul.classList.add("list");
     dbTexts[dt]["en"].forEach((line) => {
         var li = document.createElement("li");
         li.appendChild(document.createTextNode(line));
-        li.classList.add("list-item");
         ul.appendChild(li);
     });
     elem.appendChild(ul);
@@ -217,11 +216,9 @@ const reloadComps = (dt) => {
     var elem = document.getElementById("change-comps");
     elem.replaceChildren();
     var ul = document.createElement("ul");
-    ul.classList.add("list");
     dbTexts[dt]["updated"].forEach((line) => {
         var li = document.createElement("li");
         li.appendChild(document.createTextNode(line));
-        li.classList.add("list-item");
         ul.appendChild(li);
     });
     elem.appendChild(ul);
@@ -321,8 +318,6 @@ const rankingColumns = ["rank", "", "name", "pts", ""];
 const resetTable = () => {
     var table = document.getElementById("ranking-table");
     table.replaceChildren();
-    table.classList.add("table");
-    table.classList.add("has-text-centered");
     return table;
 }
 
@@ -368,10 +363,10 @@ const createTable = (tableData) => {
         cell = document.createElement('td');
         if( rowData['rank_diff'] > 0){
             cell.appendChild(document.createTextNode(`▲+${rowData['rank_diff']}`));
-            cell.style.color = 'green';
+            cell.classList.add("has-text-success");
         }else if( rowData['rank_diff'] < 0){
             cell.appendChild(document.createTextNode(`▼${rowData['rank_diff']}`));
-            cell.style.color = 'red';
+            cell.classList.add("has-text-danger");
         }else{
             cell.appendChild(document.createTextNode(`-`));
         }
@@ -381,10 +376,10 @@ const createTable = (tableData) => {
         cell = document.createElement('td');
         // cell.appendChild(document.createTextNode(rowData['name']));
         var link = document.createElement("button");
-        link.classList.add("js-modal-trigger");
+        link.classList.add("button", "is-ghost", "is-small", "js-modal-trigger");
         link.setAttribute("data-target", "modal-athlete-details");
         link.setAttribute("id", convertToKey(rowData['name']));
-        link.innerHTML = rowData['name'];
+        link.textContent = rowData['name'];
         cell.appendChild(link);
         row.appendChild(cell);
 
@@ -463,8 +458,6 @@ const createCompsTable = (tableData, top3) => {
         table = document.getElementById("athlete-comp-table-other");
     }
     table.replaceChildren(); // reset HTML table
-    table.classList.add("table");
-    table.classList.add("has-text-centered");
 
     // table header cells
     var tableHead = document.createElement('thead');
@@ -505,34 +498,54 @@ const renderModal = () => {
     }
     document.getElementById("athlete-name").textContent = modalAthleteName;
     var notice = document.getElementById("athlete-notice");
+    var comps = document.getElementById("athlete-comps");
     var table2 = document.getElementById("athlete-comp-table-n3");
     var table3 = document.getElementById("athlete-comp-table-other");
     table2.replaceChildren();
     table3.replaceChildren();
 
+    // show either the notice or the result tables
+    const showNotice = (text) => {
+        notice.textContent = text;
+        notice.classList.toggle("is-hidden", text === "");
+        comps.classList.toggle("is-hidden", text !== "");
+    }
+
     var details = athleteDetailsByDate[selectedDate];
     if (!details) {
-        notice.textContent = athleteDetailsPending[selectedDate]
+        showNotice(athleteDetailsPending[selectedDate]
             ? "Loading details..."
-            : "Details could not be loaded. Close and click the name again to retry.";
+            : "Details could not be loaded. Close and click the name again to retry.");
         return;
     }
     var dat = details[modalAthleteKey];
     if (!dat) {
-        notice.textContent = "No details available.";
+        showNotice("No details available.");
         return;
     }
-    notice.textContent = "";
+    showNotice("");
     // tolerate entries without a details2 list (old or partial data)
     var details2 = Array.isArray(dat["details2"]) ? dat["details2"] : [];
     if(details2.length > 0){
         createCompsTable(details2.slice(0, 3), true);
+    }else{
+        showCompsNA(table2);
     }
     if (details2.length > 3){
         createCompsTable(details2.slice(3), false);
     }else{
-        table3.textContent = "n.a.";
+        showCompsNA(table3);
     }
+}
+
+// single "n.a." row for an empty results table
+const showCompsNA = (table) => {
+    var cell = document.createElement('td');
+    cell.colSpan = 5; // same width as the results table columns
+    cell.textContent = "n.a.";
+    var row = document.createElement('tr');
+    row.appendChild(cell);
+    table.appendChild(row);
 }
 
 const openModal = ($el, athlete_key, athlete_name) => {
@@ -540,11 +553,13 @@ const openModal = ($el, athlete_key, athlete_name) => {
     modalAthleteName = athlete_name;
     loadAthleteDetails(selectedDate); // retry if a previous load failed
     $el.classList.add('is-active');
+    document.documentElement.classList.add('is-clipped'); // stop page scrolling behind the modal
     renderModal();
 }
 
 const closeModal = ($el) => {
     $el.classList.remove('is-active');
+    document.documentElement.classList.remove('is-clipped');
     modalAthleteKey = null;
 }
 
