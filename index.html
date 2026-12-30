@@ -34,7 +34,13 @@
         .athlete-name:hover {
             text-decoration: underline;
         }
-        /* ranking table: rank|rank change and pts|pts change sit 1px apart */
+        /* ranking table: full width on mobile, content width on tablet/desktop */
+        @media screen and (max-width: 768px) {
+            #ranking-table {
+                width: 100%;
+            }
+        }
+        /* ranking table: rank|rank change and pts|pts change sit close together */
         #ranking-table td:nth-child(1):not([colspan]),
         #ranking-table td:nth-child(4) {
             padding-right: 1px;
