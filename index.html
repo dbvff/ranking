@@ -374,14 +374,21 @@ toogleWomen();
 
 <script>
 var athleteDetails = {};
+var athleteDetailsDate = undefined;
 
 const loadAthleteDetails = () => {
     // console.log(selectedDate)
     if (typeof selectedDate == "undefined"){
         return;
     }
+    // drop details of the previous date
+    const requestedDate = selectedDate;
+    if (athleteDetailsDate !== requestedDate) {
+        athleteDetails = {};
+        athleteDetailsDate = requestedDate;
+    }
     // console.log(selectedGender, selectedDate)
-    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/data-${selectedDate}.json`; 
+    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/data-${requestedDate}.json`;
     // console.log(urlStr)
     fetch(urlStr)
     .then(response => {
@@ -391,6 +398,10 @@ const loadAthleteDetails = () => {
         return response.json();
     })
     .then(data => {
+        // ignore late responses for a date that is no longer selected
+        if (athleteDetailsDate !== requestedDate) {
+            return;
+        }
         Object.keys(data).forEach((key) => {
             athleteDetails[convertToKey(key)] = {"name": key, ...data[key]};
         })
