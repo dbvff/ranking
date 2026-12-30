@@ -268,6 +268,8 @@ const toogleGender = () => {
 
 <script>
 // reload a specific ranking table given data and gender
+var reloadDataRequestId = 0;
+
 const reloadData = () => {
     // console.log(selectedDate)
     if (typeof selectedDate == "undefined"){
@@ -277,7 +279,8 @@ const reloadData = () => {
         return;
     }
     // console.log(selectedGender, selectedDate)
-    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/${selectedGender}c-${selectedDate}.json`; 
+    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/${selectedGender}c-${selectedDate}.json`;
+    const requestId = ++reloadDataRequestId;
     fetch(urlStr)
     .then(response => {
         if (!response.ok) {
@@ -286,6 +289,10 @@ const reloadData = () => {
         return response.json();
     })
     .then(data => {
+        // ignore responses superseded by a newer gender/date selection
+        if (requestId !== reloadDataRequestId) {
+            return;
+        }
         createTable(data);
         // console.log(data)
     })
