@@ -8,6 +8,50 @@
         DBVfF Ranking for German athletes
     </title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Raleway:wght@400;500;700&display=swap">
+    <style>
+        /* fonts: Raleway for text, Oswald for headings and numbers */
+        :root {
+            --bulma-family-primary: "Raleway", sans-serif;
+        }
+        .title, .subtitle, .modal-card-title,
+        #ranking-table tbody td:not(:nth-child(3)),
+        #athlete-comp-table-n3 tbody td:not(:nth-child(3)),
+        #athlete-comp-table-other tbody td:not(:nth-child(3)) {
+            font-family: "Oswald", sans-serif;
+        }
+        /* athlete names: clickable, but styled like regular table text */
+        .athlete-name {
+            background: none;
+            border: none;
+            padding: 0;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+        }
+        .athlete-name:hover {
+            text-decoration: underline;
+        }
+        /* ranking table: full width on mobile, content width on tablet/desktop */
+        @media screen and (max-width: 768px) {
+            #ranking-table {
+                width: 100%;
+            }
+        }
+        /* ranking table: rank|rank change and pts|pts change sit close together */
+        #ranking-table td:nth-child(1):not([colspan]),
+        #ranking-table td:nth-child(4) {
+            padding-right: 1px;
+            text-align: right;
+        }
+        #ranking-table td:nth-child(2),
+        #ranking-table td:nth-child(5) {
+            padding-left: 5px;
+            text-align: left;
+        }
+    </style>
 </head>
 
 <body>
@@ -64,37 +108,38 @@
           <h1 class="title" id="title"></h1>
           <!-- <p class="subtitle"></p> -->
           
-          <div class="dropdown" onClick="toogleDropdown()" id="date-dropdown">
-            <div class="dropdown-trigger">
-              <button class="button" aria-haspopup="true" aria-controls="dropdown-menu">
-                <span id="date-dropdown-selected">Date</span>
-                <span class="icon is-small">
-                  <i class="fas fa-angle-down" aria-hidden="true"></i>
-                </span>
-              </button>
-            </div>
-            <div class="dropdown-menu" id="date-dropdown-menu" role="menu">
-              <div class="dropdown-content" id="date-dropdown-content">
-                <a href="#" class="dropdown-item"> Dropdown item </a>
-                <a class="dropdown-item"> Other dropdown item </a>
-                <a href="#" class="dropdown-item is-active"> Active dropdown item </a>
-                <a href="#" class="dropdown-item"> Other dropdown item </a>
-                <hr class="dropdown-divider" />
-                <a href="#" class="dropdown-item"> With a divider </a>
+          <div class="field is-grouped">
+            <div class="control">
+              <div class="dropdown" id="date-dropdown">
+                <div class="dropdown-trigger">
+                  <button type="button" class="button" id="date-dropdown-button"
+                      aria-haspopup="true" aria-controls="date-dropdown-menu" aria-expanded="false">
+                    <span id="date-dropdown-selected">Date</span>
+                    <span class="icon is-small" aria-hidden="true">&#9662;</span>
+                  </button>
+                </div>
+                <div class="dropdown-menu" id="date-dropdown-menu" role="menu">
+                  <div class="dropdown-content" id="date-dropdown-content">
+                    <span class="dropdown-item">Loading...</span>
+                  </div>
+                </div>
               </div>
             </div>
+            <div class="control">
+              <button type="button" class="button" onClick="toogleGender();" id="button-toogle-gender"></button>
+            </div>
           </div>
-
-          <div class="button" onClick="toogleGender();" id="button-toogle-gender"></div>
           
-          <table id="ranking-table"></table>
+          <div class="table-container">
+            <table class="table is-hoverable has-text-centered" id="ranking-table"></table>
+          </div>
 
           
           <h2 class="subtitle">Changes <span id="last-date"></span></h2>
-          <div class="block info" id="change-notes"></div>
+          <div class="content" id="change-notes"></div>
 
           <h2 class="subtitle">Last competitions</h2>
-          <p class="block info" id="change-comps"></p>
+          <div class="content" id="change-comps"></div>
 
         </div>
     </section>
@@ -108,10 +153,17 @@
                 <button class="delete" aria-label="close"></button>
             </header>
             <section class="modal-card-body" id="athlete-data">
-                <h2 class="subtitle" id="athlete-comp-title-n3"></h2>
-                <table id="athlete-comp-table-n3">Top-3 results</table>
-                <h2 class="subtitle" id="athlete-comp-title-other"></h2>
-                <table id="athlete-comp-table-other">Other results</table>
+                <p class="is-hidden" id="athlete-notice"></p>
+                <div id="athlete-comps">
+                    <h2 class="subtitle" id="athlete-comp-title-n3">Top-3 results</h2>
+                    <div class="table-container">
+                        <table class="table is-fullwidth has-text-centered" id="athlete-comp-table-n3"></table>
+                    </div>
+                    <h2 class="subtitle" id="athlete-comp-title-other">Other results</h2>
+                    <div class="table-container">
+                        <table class="table is-fullwidth has-text-centered" id="athlete-comp-table-other"></table>
+                    </div>
+                </div>
             </section>
             <footer class="modal-card-foot">
                 <div class="buttons">
@@ -180,17 +232,32 @@ const createDropdown = (changeDates) => {
     var div = document.getElementById("date-dropdown-content");
     div.replaceChildren();
     changeDates.forEach( (dt) => {
-        item = document.createElement('span');
+        var item = document.createElement('button');
+        item.type = "button";
         item.appendChild(document.createTextNode(dt));
         item.classList.add("dropdown-item");
-        // item.onclick = setDate(dt);
-        item.addEventListener('click', function(){ setDate(dt);}, false);
+        item.dataset.date = dt;
+        item.addEventListener('click', function(){
+            setDate(dt);
+            closeDropdown();
+            document.getElementById("date-dropdown-button").focus();
+        }, false);
         div.appendChild(item);
+    });
+    markSelectedDate();
+}
+
+// highlight the selected date in the dropdown
+const markSelectedDate = () => {
+    document.querySelectorAll("#date-dropdown-content .dropdown-item").forEach((item) => {
+        item.classList.toggle("is-active", item.dataset.date === selectedDate);
     });
 }
 const setDate = (dt) => {
     selectedDate = dt;
     reloadData(); // reload the ranking table
+    loadAthleteDetails(dt); // load athlete details for the modal (once per date)
+    markSelectedDate();
     reloadTexts(dt);
     reloadComps(dt);
     var last = document.getElementById("last-date"); last.replaceChildren(); last.innerHTML = dt;
@@ -201,11 +268,9 @@ const reloadTexts = (dt) => {
     var elem = document.getElementById("change-notes");
     elem.replaceChildren();
     var ul = document.createElement("ul");
-    ul.classList.add("list");
     dbTexts[dt]["en"].forEach((line) => {
         var li = document.createElement("li");
         li.appendChild(document.createTextNode(line));
-        li.classList.add("list-item");
         ul.appendChild(li);
     });
     elem.appendChild(ul);
@@ -215,28 +280,35 @@ const reloadComps = (dt) => {
     var elem = document.getElementById("change-comps");
     elem.replaceChildren();
     var ul = document.createElement("ul");
-    ul.classList.add("list");
     dbTexts[dt]["updated"].forEach((line) => {
         var li = document.createElement("li");
         li.appendChild(document.createTextNode(line));
-        li.classList.add("list-item");
         ul.appendChild(li);
     });
     elem.appendChild(ul);
 }
 
 
-var stateDropdown = false;
-const toogleDropdown = () => {
-    var div = document.getElementById("date-dropdown");
-    if(stateDropdown){
-        div.classList.remove("is-active");
-        stateDropdown = false;
-    }else{
-        div.classList.add("is-active");
-        stateDropdown = true;
-    }
+// date dropdown: open/close via the trigger button, close on outside click or Escape
+const setDropdownOpen = (open) => {
+    document.getElementById("date-dropdown").classList.toggle("is-active", open);
+    document.getElementById("date-dropdown-button").setAttribute("aria-expanded", String(open));
 }
+const closeDropdown = () => setDropdownOpen(false);
+
+document.getElementById("date-dropdown-button").addEventListener('click', () => {
+    setDropdownOpen(!document.getElementById("date-dropdown").classList.contains("is-active"));
+});
+document.addEventListener('click', (event) => {
+    if (!event.target.closest("#date-dropdown")) {
+        closeDropdown();
+    }
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === "Escape") {
+        closeDropdown();
+    }
+});
 </script>
 
 
@@ -247,13 +319,13 @@ const toogleWomen = () => {
     selectedGender = "f"; 
     reloadData();
     var elem = document.getElementById("title"); elem.innerHTML = "Women";
-    var btn = document.getElementById("button-toogle-gender"); btn.innerHTML = "Men";
+    var btn = document.getElementById("button-toogle-gender"); btn.textContent = "Men";
 }
 const toogleMen = () => {
     selectedGender = "m"; 
     reloadData();
     var elem = document.getElementById("title"); elem.innerHTML = "Men";
-    var btn = document.getElementById("button-toogle-gender"); btn.innerHTML = "Women";
+    var btn = document.getElementById("button-toogle-gender"); btn.textContent = "Women";
 }
 const toogleGender = () => {
     if (selectedGender == "f"){
@@ -268,6 +340,8 @@ const toogleGender = () => {
 
 <script>
 // reload a specific ranking table given data and gender
+var reloadDataRequestId = 0;
+
 const reloadData = () => {
     // console.log(selectedDate)
     if (typeof selectedDate == "undefined"){
@@ -277,7 +351,8 @@ const reloadData = () => {
         return;
     }
     // console.log(selectedGender, selectedDate)
-    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/${selectedGender}c-${selectedDate}.json`; 
+    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/${selectedGender}c-${selectedDate}.json`;
+    const requestId = ++reloadDataRequestId;
     fetch(urlStr)
     .then(response => {
         if (!response.ok) {
@@ -286,27 +361,61 @@ const reloadData = () => {
         return response.json();
     })
     .then(data => {
-        createTable(data);
+        // ignore responses superseded by a newer gender/date selection
+        if (requestId !== reloadDataRequestId) {
+            return;
+        }
+        try {
+            createTable(data);
+        } catch (error) {
+            // rendering bug, not a load failure
+            console.error('There has been a problem rendering the ranking table:', error);
+            showTableMessage("The ranking could not be displayed.");
+        }
         // console.log(data)
     })
     .catch(error => {
         console.error('There has been a problem with your fetch operation:', error);
+        // replace the previous table with a visible error message
+        if (requestId !== reloadDataRequestId) {
+            return;
+        }
+        showTableMessage("The ranking could not be loaded. Please try again later.");
     });
+}
+
+
+const rankingColumns = ["rank", "", "name", "pts", ""];
+
+// reset the ranking table and return it
+const resetTable = () => {
+    var table = document.getElementById("ranking-table");
+    table.replaceChildren();
+    return table;
+}
+
+// replace the ranking table with a single error row
+const showTableMessage = (text) => {
+    var table = resetTable();
+    var cell = document.createElement('td');
+    cell.colSpan = rankingColumns.length;
+    cell.classList.add("has-text-danger");
+    cell.textContent = text;
+    var row = document.createElement('tr');
+    row.appendChild(cell);
+    table.appendChild(row);
 }
 
 
 const createTable = (tableData) => {
     // var table = document.createElement('table');
-    var table = document.getElementById("ranking-table");
-    table.replaceChildren(); // reset HTML table
-    table.classList.add("table");
-    table.classList.add("has-text-centered");
+    var table = resetTable();
 
     // table header cells
     var tableHead = document.createElement('thead');
     var row = document.createElement('tr');
     var cell = undefined;
-    ["rank", "", "name", "pts", ""].forEach((key) => {
+    rankingColumns.forEach((key) => {
         cell = document.createElement('td');
         cell.appendChild(document.createTextNode(key));
         row.appendChild(cell);
@@ -327,10 +436,10 @@ const createTable = (tableData) => {
         cell = document.createElement('td');
         if( rowData['rank_diff'] > 0){
             cell.appendChild(document.createTextNode(`▲+${rowData['rank_diff']}`));
-            cell.style.color = 'green';
+            cell.classList.add("has-text-success");
         }else if( rowData['rank_diff'] < 0){
             cell.appendChild(document.createTextNode(`▼${rowData['rank_diff']}`));
-            cell.style.color = 'red';
+            cell.classList.add("has-text-danger");
         }else{
             cell.appendChild(document.createTextNode(`-`));
         }
@@ -340,10 +449,10 @@ const createTable = (tableData) => {
         cell = document.createElement('td');
         // cell.appendChild(document.createTextNode(rowData['name']));
         var link = document.createElement("button");
-        link.classList.add("js-modal-trigger");
+        link.classList.add("athlete-name", "js-modal-trigger");
         link.setAttribute("data-target", "modal-athlete-details");
         link.setAttribute("id", convertToKey(rowData['name']));
-        link.innerHTML = rowData['name'];
+        link.textContent = rowData['name'];
         cell.appendChild(link);
         row.appendChild(cell);
 
@@ -353,7 +462,8 @@ const createTable = (tableData) => {
 
         cell = document.createElement('td');
         if( rowData['total_diff'] > 0 || rowData['total_diff'] < 0){
-            cell.appendChild(document.createTextNode(rowData['total_diff']));
+            var diff = rowData['total_diff'];
+            cell.appendChild(document.createTextNode(diff > 0 ? `+${diff}` : `${diff}`));
         }
         row.appendChild(cell);
 
@@ -361,8 +471,6 @@ const createTable = (tableData) => {
     });
     table.appendChild(tableBody);
     // document.body.appendChild(table);
-
-    connectModals();
 }
 
 
@@ -373,16 +481,18 @@ toogleWomen();
 
 
 <script>
-var athleteDetails = {};
+// athlete details per date: date -> {athlete_key: details}
+var athleteDetailsByDate = {};
+// dates whose details are being fetched right now
+var athleteDetailsPending = {};
 
-const loadAthleteDetails = () => {
-    // console.log(selectedDate)
-    if (typeof selectedDate == "undefined"){
+const loadAthleteDetails = (dt) => {
+    // load once per date; a failed load is retried on the next call
+    if (typeof dt == "undefined" || athleteDetailsByDate[dt] || athleteDetailsPending[dt]) {
         return;
     }
-    // console.log(selectedGender, selectedDate)
-    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/data-${selectedDate}.json`; 
-    // console.log(urlStr)
+    athleteDetailsPending[dt] = true;
+    const urlStr = `https://raw.githubusercontent.com/dbvff/ranking/refs/heads/main/results/data-${dt}.json`;
     fetch(urlStr)
     .then(response => {
         if (!response.ok) {
@@ -391,22 +501,26 @@ const loadAthleteDetails = () => {
         return response.json();
     })
     .then(data => {
+        var details = {};
         Object.keys(data).forEach((key) => {
-            athleteDetails[convertToKey(key)] = {"name": key, ...data[key]};
-        })
-        // console.log(athleteDetails)
+            details[convertToKey(key)] = {"name": key, ...data[key]};
+        });
+        athleteDetailsByDate[dt] = details;
     })
     .catch(error => {
         console.error('There has been a problem with your fetch operation:', error);
+    })
+    .finally(() => {
+        delete athleteDetailsPending[dt];
+        // update an open modal once the load has finished
+        if (dt === selectedDate) {
+            renderModal();
+        }
     });
 }
 
 const convertToKey = (str) => {
     return str.replace(/\s+/g, '-').toLowerCase()
-}
-
-const lookupAthleteDetail = (athlete_key) => {
-    return athleteDetails[athlete_key];
 }
 
 const createCompsTable = (tableData, top3) => {
@@ -418,8 +532,6 @@ const createCompsTable = (tableData, top3) => {
         table = document.getElementById("athlete-comp-table-other");
     }
     table.replaceChildren(); // reset HTML table
-    table.classList.add("table");
-    table.classList.add("has-text-centered");
 
     // table header cells
     var tableHead = document.createElement('thead');
@@ -448,77 +560,112 @@ const createCompsTable = (tableData, top3) => {
     table.appendChild(tableBody);
 }
 
-// document.addEventListener('DOMContentLoaded', () => {
-const connectModals = () => {
-  // load data for modals
-  loadAthleteDetails();
 
-  // Functions to open and close a modal
-  function openModal($el, athlete_key) {
-    $el.classList.add('is-active');
-    // load athlete data
-    var dat = lookupAthleteDetail(athlete_key);
-    // set name
-    var elem1 = document.getElementById("athlete-name");
-    elem1.replaceChildren();
-    elem1.innerHTML = dat["name"];
-    // show comps
+// athlete shown in the modal (null while it is closed)
+var modalAthleteKey = null;
+var modalAthleteName = "";
+
+// fill the modal for the current athlete and date
+const renderModal = () => {
+    if (modalAthleteKey === null) {
+        return;
+    }
+    document.getElementById("athlete-name").textContent = modalAthleteName;
+    var notice = document.getElementById("athlete-notice");
+    var comps = document.getElementById("athlete-comps");
     var table2 = document.getElementById("athlete-comp-table-n3");
+    var table3 = document.getElementById("athlete-comp-table-other");
     table2.replaceChildren();
-    if(dat["details2"].length > 0){
-        createCompsTable(dat["details2"].slice(0, 3), true);
+    table3.replaceChildren();
+
+    // show either the notice or the result tables
+    const showNotice = (text) => {
+        notice.textContent = text;
+        notice.classList.toggle("is-hidden", text === "");
+        comps.classList.toggle("is-hidden", text !== "");
     }
-    if (dat["details2"].length > 3){
-        createCompsTable(dat["details2"].slice(3), false);
+
+    var details = athleteDetailsByDate[selectedDate];
+    if (!details) {
+        showNotice(athleteDetailsPending[selectedDate]
+            ? "Loading details..."
+            : "Details could not be loaded. Close and click the name again to retry.");
+        return;
+    }
+    var dat = details[modalAthleteKey];
+    if (!dat) {
+        showNotice("No details available.");
+        return;
+    }
+    showNotice("");
+    // tolerate entries without a details2 list (old or partial data)
+    var details2 = Array.isArray(dat["details2"]) ? dat["details2"] : [];
+    if(details2.length > 0){
+        createCompsTable(details2.slice(0, 3), true);
     }else{
-        var table3 = document.getElementById("athlete-comp-table-other");
-        table3.replaceChildren();
-        table3.innerHTML = "n.a.";
+        showCompsNA(table2);
     }
-    // console.log($el, athlete_key, lookupAthleteDetail(athlete_key), dat["details2"])
-  }
-
-  function closeModal($el) {
-    $el.classList.remove('is-active');
-  }
-
-  function closeAllModals() {
-    (document.querySelectorAll('.modal') || []).forEach(($modal) => {
-      closeModal($modal);
-    });
-  }
-
-  // var tmp = document.querySelectorAll('.js-modal-trigger');
-  // console.log(tmp);
-
-  // Add a click event on buttons to open a specific modal
-  (document.querySelectorAll('.js-modal-trigger') || []).forEach(($trigger) => {
-    const modal = $trigger.dataset.target;
-    const $target = document.getElementById(modal);
-    // console.log("hey", $trigger.id, $target)
-
-    $trigger.addEventListener('click', () => {
-      openModal($target, $trigger.id);
-    });
-  });
-
-  // Add a click event on various child elements to close the parent modal
-  (document.querySelectorAll('.modal-background, .modal-close, .modal-card-head .delete, .modal-card-foot .button') || []).forEach(($close) => {
-    const $target = $close.closest('.modal');
-
-    $close.addEventListener('click', () => {
-      closeModal($target);
-    });
-  });
-
-  // Add a keyboard event to close all modals
-  document.addEventListener('keydown', (event) => {
-    if(event.key === "Escape") {
-      closeAllModals();
+    if (details2.length > 3){
+        createCompsTable(details2.slice(3), false);
+    }else{
+        showCompsNA(table3);
     }
-  });
-// });
 }
+
+// single "n.a." row for an empty results table
+const showCompsNA = (table) => {
+    var cell = document.createElement('td');
+    cell.colSpan = 5; // same width as the results table columns
+    cell.textContent = "n.a.";
+    var row = document.createElement('tr');
+    row.appendChild(cell);
+    table.appendChild(row);
+}
+
+const openModal = ($el, athlete_key, athlete_name) => {
+    modalAthleteKey = athlete_key;
+    modalAthleteName = athlete_name;
+    loadAthleteDetails(selectedDate); // retry if a previous load failed
+    $el.classList.add('is-active');
+    document.documentElement.classList.add('is-clipped'); // stop page scrolling behind the modal
+    renderModal();
+}
+
+const closeModal = ($el) => {
+    $el.classList.remove('is-active');
+    document.documentElement.classList.remove('is-clipped');
+    modalAthleteKey = null;
+}
+
+const closeAllModals = () => {
+    (document.querySelectorAll('.modal') || []).forEach(($modal) => {
+        closeModal($modal);
+    });
+}
+
+// register modal handlers once; athlete buttons are handled via the ranking table
+document.getElementById("ranking-table").addEventListener('click', (event) => {
+    const $trigger = event.target.closest('.js-modal-trigger');
+    if (!$trigger) {
+        return;
+    }
+    openModal(document.getElementById($trigger.dataset.target), $trigger.id, $trigger.textContent);
+});
+
+// Add a click event on various child elements to close the parent modal
+(document.querySelectorAll('.modal-background, .modal-close, .modal-card-head .delete, .modal-card-foot .button') || []).forEach(($close) => {
+    const $target = $close.closest('.modal');
+    $close.addEventListener('click', () => {
+        closeModal($target);
+    });
+});
+
+// Add a keyboard event to close all modals
+document.addEventListener('keydown', (event) => {
+    if(event.key === "Escape") {
+        closeAllModals();
+    }
+});
 </script>
 
 

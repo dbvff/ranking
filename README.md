@@ -3,13 +3,11 @@ Ranking System based on final placings for  competitions with German participati
 
 
 
-### Install a virtual environment
+### Setup & run
+
+Requires [uv](https://docs.astral.sh/uv/).
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt --no-cache-dir
-
-python3 script.py
+uv sync
+uv run script.py
 ```

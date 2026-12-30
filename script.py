@@ -6,10 +6,10 @@ import glob
 
 # variables
 now = datetime.today().strftime('%Y-%m-%d')
-now = "2026-07-05"
+now = "2026-12-31"
 
 # settings
-prev, curr = "2025-12-22", now
+prev, curr = "2026-07-05", now
 
 
 # ----------------------------------------------------------------------------
@@ -33,7 +33,7 @@ data = []
 
 # Indy: Wodapalooza '26
 # https://competitioncorner.net/ff/19193/results
-meta = {"comp": "WZA '26", "D": 150, "C": 15}
+#meta = {"comp": "WZA '26", "D": 150, "C": 15}
 # no indy participants in the top-15
 
 # Indy: Picsil Showdown
@@ -79,6 +79,7 @@ meta = {"comp": "WFP 1 London '26", "D": 150, "C": 38}
 data = data + [
     {"name": "Anja Keller", "gender": "f", "place": 25, **meta},
     {"name": "Julius Kieser", "gender": "m", "place": 20, **meta},
+    {"name": "Lenn Postel", "gender": "m", "place": 35, **meta},
 ]
 # Vivien-Marie Christian 44th, out of cutline
 
@@ -108,6 +109,8 @@ data = data + [
 # meta = {"comp": "Eurasia TD '25", "D": 20, "C": 5}
 # no athletes 
 
+# BFFC Finals
+# https://competitioncorner.net/ff/21906/results#male_147222
 
 # Bohemian Throwdown
 # https://circle21.events/bohemian-throwdown-2026-final?tab=leaderboard
@@ -140,11 +143,9 @@ data = data + [
 
 # Alsace Throwdown 2026 - 18 19 20, September 2026
 # https://competitioncorner.net/ff/20359/results
-# Alsace Throwdown 2025
-# https://competitioncorner.net/ff/16498/results
-meta = {"comp": "Alsace '25", "D": 20, "C": 3}
+meta = {"comp": "Alsace '26", "D": 20, "C": 3}
 data = data + [
-    {"name": "Maja Laloš", "gender": "f", "place": 2, **meta},
+    {"name": "Charis Zach", "gender": "f", "place": 1, **meta},
 ]
 
 
@@ -162,8 +163,8 @@ data = data + [
 
 
 # Indy: DBVfF Deutsche Meisterschaft
-# https://competitioncorner.net/events/15263/details
-meta = {"comp": "DBVfF DM'25", "D": 20, "C": 5}
+# https://circle21.app/deutsche-meisterschaft-2026-dbvff/leaderboard
+meta = {"comp": "DBVfF DM'26", "D": 20, "C": 5}
 data = data + [
     {"name": "Lenn Postel", "gender": "m", "place": 1, **meta},
     {"name": "Karl Feldmer", "gender": "m", "place": 2, **meta},
@@ -178,11 +179,9 @@ data = data + [
     {"name": "Sarah Kay", "gender": "f", "place": 5, **meta},
 ]
 
-# Strength in Depth 2025
-# https://circle21.events/event?competitionId=fa283049-d38a-4a0d-837f-f8420f414270&tab=leaderboard
-# meta = {"comp": "SiD '25", "D": 20, "C": 4}
+# Strength in Depth
+# meta = {"comp": "SiD '26", "D": 20, "C": 4}
 # data = data + [
-#     {"name": "Anja Keller", "gender": "f", "place": 3, **meta},
 # ]
 # seems to be cancelled in 2026
 
@@ -192,113 +191,113 @@ data = data + [
 
 
 # Marseille Throwdown
-# https://competitioncorner.net/ff/16863/results#female_108983
+# https://competitioncorner.net/ff/20944/results#male_138743
 # meta = {"comp": "Marseille '25", "D": 20, "C": 3}
 
 
 # CrossFit Games, Indy
-# https://games.crossfit.com/leaderboard/finals/2025?final=245&division=1&sort=0
-meta = {"comp": "CF Games '25", "D": 150+50, "C": 30}
+# https://games.crossfit.com/leaderboard/finals/2026?final=261&division=1&sort=0
+meta = {"comp": "CF Games '26", "D": 150+50, "C": 30}
 data = data + [
-    {"name": "Moritz Fiebig", "gender": "m", "place": 19, **meta},
+    {"name": "Moritz Fiebig", "gender": "m", "place": 10, **meta},
 ]
 
 
 # Liege Throwdown
-# https://competitioncorner.net/events/16388/details
-meta = {"comp": "Liege '25", "D": 20, "C": 3}
+# https://throwdown.live/liege-throwdown-2026?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacL_LVvuPdRXHsHcvYLJPct_WJV7FfnqxXMtvsMuEMTkE6rgXJRMRPiM4DM7w_aem_QQ61f_Bc-8fZ0HfzPSvVSQ
+meta = {"comp": "Liege '26", "D": 20, "C": 3}
 data = data + [
-    {"name": "Lidia Barto", "gender": "f", "place": 2, **meta},
-    {"name": "Susan Treppner", "gender": "f", "place": 3, **meta},
-    {"name": "Benjamin Huxol", "gender": "m", "place": 1, **meta},
-    {"name": "Tobias Becker", "gender": "m", "place": 3, **meta},
+    {"name": "Sarah Kay", "gender": "f", "place": 1, **meta},
+    {"name": "Tobias Becker", "gender": "m", "place": 2, **meta},
+    {"name": "Alexander Mittweg", "gender": "m", "place": 3, **meta},
 ]
+
+# Iberian TD
+# https://circle21.app/iberian-throwdown-final-event-2026/leaderboard
 
 # WFP Tour Event 2
-# https://competitioncorner.net/ff/17218/results#male_111554
-meta = {"comp": "WFP 2 '25", "D": 150, "C": 30}
+# https://competitioncorner.net/ff/20258/results#male_133857
+meta = {"comp": "WFP 2 Grand Park '26", "D": 150, "C": 38}
 data = data + [
-    {"name": "Julius Kieser", "gender": "m", "place": 29, **meta},
+    {"name": "Julius Kieser", "gender": "m", "place": 24, **meta},
+    {"name": "Karl Feldmer", "gender": "m", "place": 28, **meta},
+    {"name": "Anja Keller", "gender": "f", "place": 34, **meta},
 ]
+# Vivian (39), Julia (40), Lena (46) out of cutline
 
 # Lowlands TD
-# https://competitioncorner.net/ff/17935/results#male_116750
-meta = {"comp": "Low'25", "D": 100 - 20, "C": 10}
+# https://circle21.app/de/lowlands-throwdown-finals-2026/leaderboard
+meta = {"comp": "Low'26", "D": 20, "C": 5}
 data = data + [
-    {"name": "Sarah Kay", "gender": "f", "place": 2, **meta},
-    {"name": "Sophia Frey", "gender": "f", "place": 6, **meta},
-    {"name": "Judith Melcher", "gender": "f", "place": 7, **meta},
+    {"name": "Tobias Becker", "gender": "m", "place": 4, **meta},
 ]
 
 
 # German Throwdown
-# https://circle21.events/german-throwdown-2025?tab=leaderboard
-meta = {"comp": "GTD'25", "D": 100 - 20, "C": 10}
+# https://circle21.app/de/german-throwdown-2026/leaderboard
+meta = {"comp": "GTD'26", "D": 100 - 20, "C": 10}
 data = data + [
-    {"name": "Julius Kieser", "gender": "m", "place": 1, **meta},
-    {"name": "Karl Feldmer", "gender": "m", "place": 3, **meta},
-    {"name": "Max Hinkofer", "gender": "m", "place": 5, **meta},
-    {"name": "John Schäffer", "gender": "m", "place": 6, **meta},
-    {"name": "Christoph Verrieth", "gender": "m", "place": 7, **meta},
-    {"name": "Nick Mentzel", "gender": "m", "place": 8, **meta},
-    {"name": "Tobias Becker", "gender": "m", "place": 7, **meta},
+    {"name": "Jan Arnd Finkenberg", "gender": "m", "place": 1, **meta},
+    {"name": "Karl Feldmer", "gender": "m", "place": 5, **meta},
+    {"name": "Leon Wagenknecht", "gender": "m", "place": 6, **meta},
+    {"name": "Benjamin Huxol", "gender": "m", "place": 7, **meta},
 
-    {"name": "Julia Jakobsen", "gender": "f", "place": 1, **meta},
-    {"name": "Jana Geertz", "gender": "f", "place": 4, **meta},
-    {"name": "Lidia Barto", "gender": "f", "place": 6, **meta},
-    {"name": "Maja Laloš", "gender": "f", "place": 7, **meta},
-    {"name": "Susan Treppner", "gender": "f", "place": 9, **meta},
+    {"name": "Julia Jakobsen", "gender": "f", "place": 2, **meta},
+    {"name": "Lena Trick", "gender": "f", "place": 8, **meta},
+    {"name": "Vroni Wirth", "gender": "f", "place": 9, **meta},
 ]
 
 
 # Marbella Championship
-# https://circle21.events/marbella-championship-2025-final-event?tab=leaderboard
-# meta = {"comp": "Marbella '25", "D": 100 - 40, "C": 10}
+# https://circle21.app/de/marbella-championship-2026-final-event/leaderboard
+meta = {"comp": "Marbella '26", "D": 100 - 40, "C": 10}
+data = data + [
+    {"name": "Lena Trick", "gender": "f", "place": 8, **meta},
+    {"name": "Leon Wagenknecht", "gender": "m", "place": 4, **meta},
+]
+
+
+# Swiss Throwdown,
+# https://circle21.app/de/swiss-throwdown-2026-finals
+# meta = {"comp": "Swiss TD '26", "D": 20, "C": 3}
 # data = data + [
 # ]
 
 
-# Swiss Throwdown,
-# https://circle21.events/swiss-throwdown-2025-finals?tab=leaderboard
-meta = {"comp": "Swiss TD", "D": 20, "C": 3}
-data = data + [
-    {"name": "Siegfried Kramer", "gender": "m", "place": 2, **meta},
-]
-
-
 # Czechia Throwdown,
-# https://circle21.events/czechia-throwdown-2025-finals?tab=leaderboard
-meta = {"comp": "Czechia TD '25", "D": 20, "C": 5}
+# https://circle21.app/de/czechia-throwdown-2026-finals/leaderboard
+meta = {"comp": "Czechia TD '26", "D": 20, "C": 5}
 data = data + [
-    {"name": "Jan Arnd Finkenberg", "gender": "m", "place": 1, **meta},
-    {"name": "Lenn Postel", "gender": "m", "place": 2, **meta},
-    {"name": "Anja Keller", "gender": "f", "place": 1, **meta},
-    {"name": "Anna Bittner", "gender": "f", "place": 4, **meta},
+    {"name": "Julius Kieser", "gender": "m", "place": 1, **meta},
+    {"name": "Karl Feldmer", "gender": "m", "place": 4, **meta},
+    {"name": "Anna Bittner", "gender": "f", "place": 5, **meta},
 ]
+
+# TYR LX Portugal
+# https://circle21.app/de/lx-games-26-finals/leaderboard
+
+# Txapelketa
+# https://arena.wodbuster.com/competition.aspx?id=3884
 
 
 # Rogue Invitational
-# meta = {"comp": "Rogue '24", "D": 150, "C": 15}
-# no participants
-
-
-
-# Amsterdam Throwdown
-# https://competitioncorner.net/ff/18028/results#female_117289
-#meta = {"comp": "Amsterdam", "D": 20, "C": 3}
-#data = data + [
-#]
-# excluded because bad information availability
+#meta = {"comp": "Rogue '26", "D": 150, "C": 15}
+# Motitz (18) out of cutline
 
 
 # Austrian Throwdown,
-# https://circle21.events/austrian-throwdown-2025?tab=leaderboard
-meta = {"comp": "Austria TD", "D": 20, "C": 4}
+# https://circle21.app/de/austrian-throwdown-2026/leaderboard
+meta = {"comp": "Austria TD '26", "D": 20, "C": 4}
 data = data + [
-    {"name": "Julius Kieser", "gender": "m", "place": 2, **meta},
-    {"name": "Julia Jakobsen", "gender": "f", "place": 1, **meta},
+    {"name": "Vivienne Meissner", "gender": "f", "place": 4, **meta},
 ]
 
+# Kanda Showdown
+# https://scoring.fit/KANDA-SHOWDOWN-2026-FINALE
+meta = {"comp": "Kanda Showdown '26", "D": 20 + 0, "C": 5}
+data = data + [
+    {"name": "Jan Arnd Finkenberg", "gender": "m", "place": 1, **meta},
+]
 
 # Dubai
 # ausgefallen
@@ -308,18 +307,21 @@ data = data + [
 
 
 # iF3 Worlds
-# https://circle21.events/2025-if3-worlds-juniors-seniors-teams?tab=leaderboard
-# meta = {"comp": "iF3 Worlds '25", "D": 150, "C": 6}
-# data = data + [
-# ]
+# https://circle21.app/de/2026-if3-worlds
+meta = {"comp": "iF3 Worlds '26", "D": 150, "C": 15}
+data = data + [
+    {"name": "Eric Zuchold", "gender": "m", "place": 7, **meta},
+    {"name": "Julia Jakobsen", "gender": "f", "place": 9, **meta},
+    {"name": "Vroni Wirth", "gender": "f", "place": 11, **meta},
+]
 
 
 # World Fitness Project Finals
-# https://competitioncorner.net/ff/17370/results
-meta = {"comp": "WFP Finals '25", "D": 200, "C": 30}
+# https://competitioncorner.net/ff/20259/results#female_133879
+meta = {"comp": "WFP Finals '26", "D": 200, "C": 30}
 data = data + [
-    {"name": "Julius Kieser", "gender": "m", "place": 28, **meta},
-    {"name": "Vivien-Marie Christian", "gender": "f", "place": 26, **meta},
+    {"name": "Julius Kieser", "gender": "m", "place": 24, **meta},
+    {"name": "Anja Keller", "gender": "f", "place": 29, **meta},
 ]
 
 
