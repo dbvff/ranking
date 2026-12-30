@@ -298,6 +298,18 @@ const reloadData = () => {
     })
     .catch(error => {
         console.error('There has been a problem with your fetch operation:', error);
+        // replace the previous table with a visible error message
+        if (requestId !== reloadDataRequestId) {
+            return;
+        }
+        var table = document.getElementById("ranking-table");
+        table.replaceChildren();
+        var cell = document.createElement('td');
+        cell.classList.add("has-text-danger");
+        cell.textContent = "The ranking could not be loaded. Please try again later.";
+        var row = document.createElement('tr');
+        row.appendChild(cell);
+        table.appendChild(row);
     });
 }
 
