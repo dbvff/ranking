@@ -293,7 +293,12 @@ const reloadData = () => {
         if (requestId !== reloadDataRequestId) {
             return;
         }
-        createTable(data);
+        try {
+            createTable(data);
+        } catch (error) {
+            // rendering bug, not a load failure: don't show the load error
+            console.error('There has been a problem rendering the ranking table:', error);
+        }
         // console.log(data)
     })
     .catch(error => {
