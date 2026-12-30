@@ -513,11 +513,13 @@ const connectModals = () => {
     // show comps
     var table2 = document.getElementById("athlete-comp-table-n3");
     table2.replaceChildren();
-    if(dat["details2"].length > 0){
-        createCompsTable(dat["details2"].slice(0, 3), true);
+    // tolerate entries without a details2 list (old or partial data)
+    var details2 = Array.isArray(dat["details2"]) ? dat["details2"] : [];
+    if(details2.length > 0){
+        createCompsTable(details2.slice(0, 3), true);
     }
-    if (dat["details2"].length > 3){
-        createCompsTable(dat["details2"].slice(3), false);
+    if (details2.length > 3){
+        createCompsTable(details2.slice(3), false);
     }else{
         var table3 = document.getElementById("athlete-comp-table-other");
         table3.replaceChildren();
