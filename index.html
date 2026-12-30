@@ -493,9 +493,16 @@ const connectModals = () => {
 
   // Functions to open and close a modal
   function openModal($el, athlete_key) {
-    // load athlete data; skip if details are not loaded (yet)
+    // load athlete data
     var dat = lookupAthleteDetail(athlete_key);
     if (!dat) {
+        // details not loaded (yet) or failed: show a notice instead of stale data
+        $el.classList.add('is-active');
+        var trigger = document.getElementById(athlete_key);
+        document.getElementById("athlete-name").textContent = trigger ? trigger.textContent : "";
+        document.getElementById("athlete-comp-table-n3").textContent =
+            "Details are still loading or not available. Please try again in a moment.";
+        document.getElementById("athlete-comp-table-other").replaceChildren();
         return;
     }
     $el.classList.add('is-active');
