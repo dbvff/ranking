@@ -309,7 +309,10 @@ const reloadData = () => {
         }
         var table = document.getElementById("ranking-table");
         table.replaceChildren();
+        table.classList.add("table");
+        table.classList.add("has-text-centered");
         var cell = document.createElement('td');
+        cell.colSpan = 5; // same width as the ranking table columns
         cell.classList.add("has-text-danger");
         cell.textContent = "The ranking could not be loaded. Please try again later.";
         var row = document.createElement('tr');
