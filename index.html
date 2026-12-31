@@ -23,7 +23,7 @@
         #athlete-comp-table-other tbody td:not(:nth-child(3)) {
             font-family: "Oswald", sans-serif;
         }
-        /* athlete names: clickable, but styled like regular table text */
+        /* athlete names: regular table text with a subtle underline as click hint */
         .athlete-name {
             background: none;
             border: none;
@@ -31,6 +31,9 @@
             font: inherit;
             color: inherit;
             cursor: pointer;
+            text-decoration: underline dotted;
+            text-decoration-color: var(--bulma-text-weak);
+            text-underline-offset: 0.25em;
         }
         .athlete-name:hover {
             text-decoration: underline;
@@ -54,6 +57,12 @@
                 width: 100%;
             }
         }
+        /* desktop: same table width for women and men, so the text column does not shift */
+        @media screen and (min-width: 1024px) {
+            #ranking-table {
+                width: 340px;
+            }
+        }
         /* ranking table: rank|rank change and pts|pts change sit close together */
         #ranking-table tbody td:nth-child(1),
         #ranking-table tbody td:nth-child(4) {
@@ -67,10 +76,23 @@
         }
         /* pts change: smaller than pts */
         #ranking-table tbody td:nth-child(5) {
-            font-size: 60%;
+            font-size: 75%;
         }
         #ranking-table td {
             vertical-align: middle;
+        }
+        /* very small phones: less padding, so that names stay on one line */
+        @media screen and (max-width: 374px) {
+            #ranking-table tbody td:nth-child(1) {
+                padding-left: 0;
+            }
+            #ranking-table tbody td:nth-child(3) {
+                padding-left: 0.25em;
+                padding-right: 0.25em;
+            }
+            #ranking-table tbody td:nth-child(5) {
+                padding-right: 0;
+            }
         }
     </style>
 </head>
@@ -154,16 +176,21 @@
             </div>
           </div>
           
-          <div class="table-container">
-            <table class="table is-hoverable has-text-centered" id="ranking-table"></table>
+          <!-- desktop: table left, texts right; stacked on smaller screens -->
+          <div class="columns is-desktop is-variable is-8">
+            <div class="column is-narrow">
+              <div class="table-container">
+                <table class="table is-hoverable has-text-centered" id="ranking-table"></table>
+              </div>
+            </div>
+            <div class="column">
+              <h2 class="subtitle">Changes <span id="last-date"></span></h2>
+              <div class="content" id="change-notes"></div>
+
+              <h2 class="subtitle">Last competitions</h2>
+              <div class="content" id="change-comps"></div>
+            </div>
           </div>
-
-          
-          <h2 class="subtitle">Changes <span id="last-date"></span></h2>
-          <div class="content" id="change-notes"></div>
-
-          <h2 class="subtitle">Last competitions</h2>
-          <div class="content" id="change-comps"></div>
 
         </div>
     </section>
@@ -215,6 +242,12 @@
                 // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
                 el.classList.toggle('is-active');
                 $target.classList.toggle('is-active');
+            });
+        });
+        // Close the mobile menu once an entry is chosen
+        document.querySelectorAll('.navbar-menu a.navbar-item').forEach(el => {
+            el.addEventListener('click', () => {
+                document.querySelectorAll('.navbar-burger, .navbar-menu').forEach($el => $el.classList.remove('is-active'));
             });
         });
     });
