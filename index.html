@@ -17,6 +17,7 @@
             --bulma-family-primary: "Raleway", sans-serif;
         }
         .title, .subtitle, .modal-card-title,
+        #ranking-table thead td,
         #ranking-table tbody td:not(:nth-child(3)),
         #athlete-comp-table-n3 tbody td:not(:nth-child(3)),
         #athlete-comp-table-other tbody td:not(:nth-child(3)) {
@@ -41,13 +42,13 @@
             }
         }
         /* ranking table: rank|rank change and pts|pts change sit close together */
-        #ranking-table td:nth-child(1):not([colspan]),
-        #ranking-table td:nth-child(4) {
+        #ranking-table tbody td:nth-child(1),
+        #ranking-table tbody td:nth-child(4) {
             padding-right: 1px;
             text-align: right;
         }
-        #ranking-table td:nth-child(2),
-        #ranking-table td:nth-child(5) {
+        #ranking-table tbody td:nth-child(2),
+        #ranking-table tbody td:nth-child(5) {
             padding-left: 5px;
             text-align: left;
         }
@@ -391,7 +392,12 @@ const reloadData = () => {
 }
 
 
-const rankingColumns = ["rank", "", "name", "pts", ""];
+// header cells; "Rank" and "Pts." each span their value and change columns
+const rankingHeaders = [
+    { text: "Rank", span: 2 },
+    { text: "Athlete", span: 1 },
+    { text: "Pts.", span: 2 },
+];
 
 // reset the ranking table and return it
 const resetTable = () => {
@@ -404,7 +410,7 @@ const resetTable = () => {
 const showTableMessage = (text) => {
     var table = resetTable();
     var cell = document.createElement('td');
-    cell.colSpan = rankingColumns.length;
+    cell.colSpan = 5; // same width as the ranking table columns
     cell.classList.add("has-text-danger");
     cell.textContent = text;
     var row = document.createElement('tr');
@@ -421,9 +427,12 @@ const createTable = (tableData) => {
     var tableHead = document.createElement('thead');
     var row = document.createElement('tr');
     var cell = undefined;
-    rankingColumns.forEach((key) => {
+    rankingHeaders.forEach(({ text, span }) => {
         cell = document.createElement('td');
-        cell.appendChild(document.createTextNode(key));
+        if (span > 1) {
+            cell.colSpan = span;
+        }
+        cell.appendChild(document.createTextNode(text));
         row.appendChild(cell);
     })
     tableHead.appendChild(row);
