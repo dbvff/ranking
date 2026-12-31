@@ -108,7 +108,7 @@
           <h1 class="title" id="title"></h1>
           <!-- <p class="subtitle"></p> -->
           
-          <div class="field is-grouped">
+          <div class="field is-grouped is-grouped-multiline">
             <div class="control">
               <div class="dropdown" id="date-dropdown">
                 <div class="dropdown-trigger">
@@ -126,7 +126,10 @@
               </div>
             </div>
             <div class="control">
-              <button type="button" class="button" onClick="toogleGender();" id="button-toogle-gender"></button>
+              <div class="buttons has-addons" role="group" aria-label="Gender">
+                <button type="button" class="button" onClick="toogleWomen();" id="button-women">Women</button>
+                <button type="button" class="button" onClick="toogleMen();" id="button-men">Men</button>
+              </div>
             </div>
           </div>
           
@@ -315,24 +318,27 @@ document.addEventListener('keydown', (event) => {
 <script>
 // gender
 var selectedGender = "f";
+// color the button of the selected gender
+const updateGenderButtons = () => {
+    [["button-women", "f"], ["button-men", "m"]].forEach(([id, gender]) => {
+        const btn = document.getElementById(id);
+        const active = selectedGender === gender;
+        btn.classList.toggle("is-link", active);
+        btn.classList.toggle("is-selected", active);
+        btn.setAttribute("aria-pressed", String(active));
+    });
+}
 const toogleWomen = () => {
     selectedGender = "f"; 
     reloadData();
     var elem = document.getElementById("title"); elem.innerHTML = "Women";
-    var btn = document.getElementById("button-toogle-gender"); btn.textContent = "Men";
+    updateGenderButtons();
 }
 const toogleMen = () => {
     selectedGender = "m"; 
     reloadData();
     var elem = document.getElementById("title"); elem.innerHTML = "Men";
-    var btn = document.getElementById("button-toogle-gender"); btn.textContent = "Women";
-}
-const toogleGender = () => {
-    if (selectedGender == "f"){
-        toogleMen();
-    }else{
-        toogleWomen();
-    }
+    updateGenderButtons();
 }
 
 </script>
