@@ -35,6 +35,12 @@
         .athlete-name:hover {
             text-decoration: underline;
         }
+        /* date label: fixed width, because Raleway has no equal-width digits */
+        #date-dropdown-selected {
+            display: inline-block;
+            width: 5em;
+            text-align: left;
+        }
         /* ranking table: full width on mobile, content width on tablet/desktop */
         @media screen and (max-width: 768px) {
             #ranking-table {
