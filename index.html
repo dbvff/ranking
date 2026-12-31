@@ -266,6 +266,7 @@ const markSelectedDate = () => {
 }
 const setDate = (dt) => {
     selectedDate = dt;
+    document.getElementById("date-dropdown-selected").textContent = dt; // YYYY-MM-DD
     reloadData(); // reload the ranking table
     loadAthleteDetails(dt); // load athlete details for the modal (once per date)
     markSelectedDate();
