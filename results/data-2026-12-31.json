@@ -30,6 +30,53 @@
             0
         ]
     },
+    "Jan Arnd Finkenberg": {
+        "total": 254,
+        "comps": 3,
+        "gender": "m",
+        "details": [
+            "REBEL '26 (3.pl; 114pts)",
+            "GTD'26 (1.pl; 80pts)",
+            "Kanda Showdown '26 (1.pl; 60pts)",
+            "German Classic '26 (1.pl; 20pts)"
+        ],
+        "details2": [
+            {
+                "place": 3,
+                "comp": "REBEL '26",
+                "D": 120,
+                "C": 40,
+                "points": 114
+            },
+            {
+                "place": 1,
+                "comp": "GTD'26",
+                "D": 80,
+                "C": 10,
+                "points": 80
+            },
+            {
+                "place": 1,
+                "comp": "Kanda Showdown '26",
+                "D": 60,
+                "C": 5,
+                "points": 60
+            },
+            {
+                "place": 1,
+                "comp": "German Classic '26",
+                "D": 20,
+                "C": 5,
+                "points": 20
+            }
+        ],
+        "tiebreak": [
+            254,
+            114,
+            80,
+            60
+        ]
+    },
     "Julia Jakobsen": {
         "total": 232,
         "comps": 3,
@@ -75,53 +122,6 @@
             90,
             72,
             70
-        ]
-    },
-    "Jan Arnd Finkenberg": {
-        "total": 214,
-        "comps": 3,
-        "gender": "m",
-        "details": [
-            "REBEL '26 (3.pl; 114pts)",
-            "GTD'26 (1.pl; 80pts)",
-            "German Classic '26 (1.pl; 20pts)",
-            "Kanda Showdown '26 (1.pl; 20pts)"
-        ],
-        "details2": [
-            {
-                "place": 3,
-                "comp": "REBEL '26",
-                "D": 120,
-                "C": 40,
-                "points": 114
-            },
-            {
-                "place": 1,
-                "comp": "GTD'26",
-                "D": 80,
-                "C": 10,
-                "points": 80
-            },
-            {
-                "place": 1,
-                "comp": "German Classic '26",
-                "D": 20,
-                "C": 5,
-                "points": 20
-            },
-            {
-                "place": 1,
-                "comp": "Kanda Showdown '26",
-                "D": 20,
-                "C": 5,
-                "points": 20
-            }
-        ],
-        "tiebreak": [
-            214,
-            114,
-            80,
-            20
         ]
     },
     "Julius Kieser": {
